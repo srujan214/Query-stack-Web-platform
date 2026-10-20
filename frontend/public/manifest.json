@@ -1,0 +1,16 @@
+{
+  "short_name": "QueryStack",
+  "name": "QueryStack — Community Knowledge Platform",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192 512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#060B16",
+  "theme_color": "#060B16",
+  "display": "standalone",
+  "orientation": "portrait"
+}

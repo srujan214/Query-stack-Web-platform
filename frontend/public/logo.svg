@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="layer1" x1="6" y1="32" x2="42" y2="38" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4338CA" />
+      <stop offset="1" stop-color="#318BFF" />
+    </linearGradient>
+    <linearGradient id="layer2" x1="6" y1="22" x2="42" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6554FF" />
+      <stop offset="1" stop-color="#8B7EFF" />
+    </linearGradient>
+    <linearGradient id="layer3" x1="6" y1="12" x2="42" y2="18" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#318BFF" />
+      <stop offset="1" stop-color="#00D4A4" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#6554FF" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  
+  <!-- Bottom Layer -->
+  <path d="M24 42L7 33.5C5.8 32.9 5.8 31.1 7 30.5L24 22L41 30.5C42.2 31.1 42.2 32.9 41 33.5L24 42Z" fill="url(#layer1)" opacity="0.8"/>
+  
+  <!-- Middle Layer -->
+  <path d="M24 32L7 23.5C5.8 22.9 5.8 21.1 7 20.5L24 12L41 20.5C42.2 21.1 42.2 22.9 41 23.5L24 32Z" fill="url(#layer2)" filter="url(#glow)"/>
+  
+  <!-- Top Layer -->
+  <path d="M24 22L7 13.5C5.8 12.9 5.8 11.1 7 10.5L24 2L41 10.5C42.2 11.1 42.2 12.9 41 13.5L24 22Z" fill="url(#layer3)"/>
+</svg>

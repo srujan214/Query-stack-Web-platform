@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #060B16;
+    --bg-secondary: #0B1424;
+    --bg-card: #101C30;
+    --accent-primary: #6554FF;
+    --accent-secondary: #318BFF;
+    --accent-success: #00D4A4;
+  }
+
+  body {
+    background-color: #060B16;
+    color: #F5F8FF;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060B16;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1E293B;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+}
+
+/* Glassmorphic card styling */
+.glass-card {
+  background: rgba(16, 28, 48, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.glass-card-hover {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-card-hover:hover {
+  border-color: rgba(101, 84, 255, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 20px -5px rgba(101, 84, 255, 0.15);
+}
+
+/* Glowing buttons */
+.btn-primary-gradient {
+  background: linear-gradient(135deg, #6554FF 0%, #318BFF 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 15px rgba(101, 84, 255, 0.3);
+  transition: all 0.2s ease;
+}
+.btn-primary-gradient:hover {
+  box-shadow: 0 6px 20px rgba(101, 84, 255, 0.45);
+  filter: brightness(1.08);
+}
+
+.btn-ai-gradient {
+  background: linear-gradient(135deg, rgba(101, 84, 255, 0.2) 0%, rgba(49, 139, 255, 0.2) 100%);
+  border: 1px solid rgba(101, 84, 255, 0.4);
+  color: #F5F8FF;
+  transition: all 0.2s ease;
+}
+.btn-ai-gradient:hover {
+  background: linear-gradient(135deg, rgba(101, 84, 255, 0.35) 0%, rgba(49, 139, 255, 0.35) 100%);
+  border-color: rgba(101, 84, 255, 0.7);
+}
+
+/* Hero gradient */
+.hero-gradient {
+  background: linear-gradient(135deg, #161B33 0%, #12213D 50%, #0E1626 100%);
+  border: 1px solid rgba(101, 84, 255, 0.2);
+}
+
+/* Tag Pill */
+.tag-pill {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #94A3B8;
+  transition: all 0.15s ease;
+}
+.tag-pill:hover {
+  background: rgba(101, 84, 255, 0.15);
+  border-color: rgba(101, 84, 255, 0.4);
+  color: #F5F8FF;
+}
+
+/* Markdown styling in Dark Theme */
+.markdown-body {
+  color: #E2E8F0;
+  line-height: 1.7;
+}
+.markdown-body pre {
+  background: #0B1424 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+}
+.markdown-body code {
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+  color: #8B7EFF;
+}
+.markdown-body pre code {
+  background: transparent;
+  padding: 0;
+  color: #F5F8FF;
+}
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  color: #F8FAFC;
+  font-weight: 700;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.markdown-body p {
+  margin-bottom: 0.75rem;
+}
+.markdown-body ul, .markdown-body ol {
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+.markdown-body li {
+  margin-bottom: 0.25rem;
+}
