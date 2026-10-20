@@ -244,8 +244,10 @@ public class DatabaseSeederService implements CommandLineRunner {
             CommunityMember m1 = CommunityMember.builder().community(savedComm).user(savedComm.getCreator()).role("ADMIN").build();
             memberRepository.save(m1);
 
-            CommunityMember m2 = CommunityMember.builder().community(savedComm).user(admin).role("MEMBER").build();
-            memberRepository.save(m2);
+            if (!savedComm.getCreator().getId().equals(admin.getId())) {
+                CommunityMember m2 = CommunityMember.builder().community(savedComm).user(admin).role("MEMBER").build();
+                memberRepository.save(m2);
+            }
         }
 
         return communities;

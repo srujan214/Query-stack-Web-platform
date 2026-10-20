@@ -36,7 +36,9 @@ public interface QuestionRepository extends JpaRepository<Question, Long> {
     @Query("SELECT q FROM Question q WHERE q.isDraft = false AND q.id IN (SELECT b.question.id FROM Bookmark b WHERE b.user.id = :userId)")
     Page<Question> findBookmarkedByUserId(@Param("userId") Long userId, Pageable pageable);
 
-    @Query("SELECT q FROM Question q WHERE q.isDraft = false AND q.author.id IN (SELECT f.targetId FROM Follow f WHERE f.user.id = :userId AND f.targetType = 'USER')")
+    @Query(value = "SELECT * FROM questions q WHERE q.is_draft = false AND (q.author_id IN (SELECT f.target_id FROM follows f WHERE f.user_id = :userId AND f.target_type = 'USER') OR q.community_id IN (SELECT cm.community_id FROM community_members cm WHERE cm.user_id = :userId))",
+           countQuery = "SELECT count(*) FROM questions q WHERE q.is_draft = false AND (q.author_id IN (SELECT f.target_id FROM follows f WHERE f.user_id = :userId AND f.target_type = 'USER') OR q.community_id IN (SELECT cm.community_id FROM community_members cm WHERE cm.user_id = :userId))",
+           nativeQuery = true)
     Page<Question> findFollowingFeed(@Param("userId") Long userId, Pageable pageable);
 
     long countByAuthorId(Long authorId);

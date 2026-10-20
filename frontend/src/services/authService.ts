@@ -3,19 +3,29 @@ import { UserProfile, AuthResponse } from '../types';
 
 export const authService = {
   async register(data: { username: string; email: string; password: string; displayName?: string }): Promise<AuthResponse> {
-    const res = await api.post<AuthResponse>('/auth/register', data);
-    if (res.token) {
-      setAuthToken(res.token);
+    const res = await api.post<any>('/auth/register', {
+      username: data.username,
+      email: data.email,
+      password: data.password,
+      fullName: data.displayName || data.username,
+    });
+    const token = res.accessToken || res.token;
+    if (token) {
+      setAuthToken(token);
     }
-    return res;
+    return { token, user: res.user };
   },
 
   async login(data: { identifier: string; password: string }): Promise<AuthResponse> {
-    const res = await api.post<AuthResponse>('/auth/login', data);
-    if (res.token) {
-      setAuthToken(res.token);
+    const res = await api.post<any>('/auth/login', {
+      usernameOrEmail: data.identifier,
+      password: data.password,
+    });
+    const token = res.accessToken || res.token;
+    if (token) {
+      setAuthToken(token);
     }
-    return res;
+    return { token, user: res.user };
   },
 
   async getCurrentUser(): Promise<UserProfile> {
